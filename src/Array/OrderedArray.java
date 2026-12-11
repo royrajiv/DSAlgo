@@ -34,6 +34,29 @@ public class OrderedArray {
         }
     }
 
+    // Sorted array -- NO duplicates
+    public int find(long searchKey) {
+        int left = 0;
+        int right = nElems - 1;
+        int middle;
+    
+        while (left <= right) {  // = needed since the last element needs to be matched too.
+            middle = left + (right - left) / 2;  //prevents integer overflow
+    
+            if (a[middle] == searchKey) {
+                return middle; // Found it
+            }
+    
+            if (a[middle] < searchKey) {
+                left = middle + 1; // Search upper half, since element present in upper half.
+            } else {
+                right = middle - 1; // Search lower half, since element present in lower half.
+            }
+        }
+    
+        return -1; // Not found
+    }
+
     public void insert(long value) // put element into array
     {
         int j;
